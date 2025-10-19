@@ -131,7 +131,6 @@ export default function HomePage() {
         style={{
     objectFit: "contain",
     position: "relative",
-    right: "-40px", 
     filter: "drop-shadow(5px 8px 8px rgba(255, 255, 255, 0.6))",
   }}
       />

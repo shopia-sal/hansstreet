@@ -72,19 +72,24 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   ]
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="min-h-dvh flex flex-col font-['Inria_Serif'] text-white">
       <Navbar />
-      <main className="bg-brand-gradient flex-1 text-white">
-        <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 items-start">
-            <div>
-              <div className="overflow-hidden rounded-xl shadow-soft">
+      <main
+        style={{
+          background: "linear-gradient(to bottom, #FFE32F, #FF0000, #FFE32F)",
+        }}
+        className="flex-1"
+      >
+        <section className="mt-[60px] mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 items-start">
+            <div className="space-y-4">
+              <div className="overflow-hidden rounded-2xl shadow-lg border border-white/20 backdrop-blur-sm">
                 <Image
                   src={images[imgIndex] || "/placeholder.svg"}
                   alt={base.name}
                   width={640}
                   height={640}
-                  className="h-auto w-full object-cover"
+                  className="h-auto w-full object-cover hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
               {images.length > 1 && (
@@ -93,7 +98,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                     <button
                       key={i}
                       onClick={() => setImgIndex(i)}
-                      className={`h-10 w-10 rounded-lg border-2 ${imgIndex === i ? "border-brand-yellow" : "border-white/30"} bg-transparent`}
+                      className={`h-10 w-10 rounded-xl border-2 transition-all duration-300 ${
+                        imgIndex === i
+                          ? "border-[#FFC041] scale-110 shadow-md"
+                          : "border-white/30 hover:border-[#FFC041]/60"
+                      }`}
                       aria-label={`Gambar ${i + 1}`}
                       title={`Gambar ${i + 1}`}
                     />
@@ -102,9 +111,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               )}
             </div>
 
-            <div className="space-y-5">
-              <h1 className="text-3xl md:text-4xl font-extrabold">{base.name}</h1>
-              <p className="text-xl font-semibold">
+            <div className="space-y-6 bg-white/10 rounded-2xl p-8 shadow-lg backdrop-blur-sm border border-white/20">
+              <h1 className="text-3xl md:text-4xl font-extrabold text-[#FFEFAE]" >
+                {base.name}
+              </h1>
+              <p className="text-xl font-semibold text-[#FFD82C] drop-shadow">
                 {new Intl.NumberFormat("id-ID", {
                   style: "currency",
                   currency: "IDR",
@@ -112,29 +123,34 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                 }).format(priceEach)}{" "}
                 <span className="text-sm text-white/70">(per gelas)</span>
               </p>
-              <p className="text-white/90">{base.description}</p>
+              <p className="text-white/90 italic">{base.description}</p>
 
               <div>
-                <h3 className="font-semibold">Ingredients</h3>
-                <ul className="mt-2 list-disc pl-5 text-white/90">
+                <h3 className="font-semibold text-[#FFC041]">Ingredients</h3>
+                <ul className="mt-2 list-disc pl-5 text-white/90 space-y-1">
                   {(base.ingredients || []).map((i) => (
                     <li key={i}>{i}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-2 space-y-4">
-                <h3 className="font-semibold">Custom Produk</h3>
+              <div className="pt-2 space-y-6">
+                <h3 className="font-semibold text-[#FFC041] text-lg">Custom Produk</h3>
 
                 {base.hasCupOptions !== false && (
                   <>
-                    <div>
-                      <div className="text-sm mb-1">Ice Level</div>
-                      <div className="flex gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="">
+                      <div className="text-sm mb-1 font-semibold text-white/90">Ice Level</div>
+                      <div className="flex gap-2 flex-wrap">
                         {(["less", "normal"] as const).map((v) => (
                           <button
                             key={v}
-                            className={`btn-rounded px-3 py-1 ${opts.ice === v ? "bg-white/30" : "bg-white/10"} text-white`}
+                            className={`btn-rounded px-3 py-1 transition-all duration-200 ${
+              opts.ice === v
+                ? "bg-white/30 border border-[#FFC041]"
+                : "bg-white/10 hover:bg-white/20"
+            }`}
                             onClick={() => setOpts((o) => ({ ...o, ice: v }))}
                           >
                             {v}
@@ -142,14 +158,20 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         ))}
                       </div>
                     </div>
+                  </div>
+                
 
                     <div>
-                      <div className="text-sm mb-1">Sugar Level</div>
-                      <div className="flex gap-2">
+      <div className="text-sm mb-1 font-semibold text-white/90">Sugar Level</div>
+                      <div className="flex gap-2 flex-wrap">
                         {(["less", "normal"] as const).map((v) => (
                           <button
                             key={v}
-                            className={`btn-rounded px-3 py-1 ${opts.sugar === v ? "bg-white/30" : "bg-white/10"} text-white`}
+            className={`btn-rounded px-3 py-1 transition-all duration-200 ${
+              opts.sugar === v
+                ? "bg-white/30 border border-[#FFC041]"
+                : "bg-white/10 hover:bg-white/20"
+            }`}
                             onClick={() => setOpts((o) => ({ ...o, sugar: v }))}
                           >
                             {v}
@@ -162,12 +184,16 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
 
                 {base.hasCupOptions !== false && (
                   <div>
-                    <div className="text-sm mb-1">Cup Type</div>
-                    <div className="flex gap-2">
+                    <div className="text-sm mb-1 font-semibold text-white/90">Cup Type</div>
+                    <div className="flex gap-2 flex-wrap">
                       {(["s", "m", "l"] as const).map((v) => (
                         <button
                           key={v}
-                          className={`btn-rounded px-3 py-1 ${opts.cup === v ? "bg-white/30" : "bg-white/10"} text-white ${cupLocked && "opacity-50 cursor-not-allowed"}`}
+            className={`btn-rounded px-3 py-1 transition-all duration-200 ${
+              opts.cup === v
+                ? "bg-white/30 border border-[#FFC041]"
+                : "bg-white/10 hover:bg-white/20"
+            } text-white ${cupLocked && "opacity-50 cursor-not-allowed"}`}
                           onClick={() => {
                             if (cupLocked) return
                             setOpts((o) => ({ ...o, cup: v }))
@@ -180,7 +206,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                       ))}
                     </div>
                     {cupLocked && (
-                      <p className="mt-1 text-xs text-white/80">
+                      <p className="mt-1 text-xs text-white/80 italic">
                         Ukuran gelas terkunci saat jumlah &gt; 1. Tekan "Tambah ke Keranjang" untuk mereset dan memilih
                         ukuran lain.
                       </p>
@@ -190,7 +216,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
 
                 {showToppingOptions && (
                   <div>
-                    <div className="text-sm mb-1">Pilih Topping (Maksimal 2)</div>
+                    <div className="text-sm mb-1 font-semibold text-white/90">Pilih Topping (Maksimal 2)</div>
                     <div className="flex flex-wrap gap-2">
                       {toppingOptions.map((topping) => {
                         const active = opts.toppings.includes(topping.id)
@@ -198,9 +224,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         return (
                           <button
                             key={topping.id}
-                            className={`btn-rounded px-3 py-1 ${
-                              active ? "bg-white/30" : "bg-white/10"
-                            } text-white ${!canSelect && "opacity-50 cursor-not-allowed"}`}
+              className={`btn-rounded px-3 py-1 transition-all duration-200 ${
+                active
+                  ? "bg-white/30 border border-[#FFC041]"
+                  : "bg-white/10 hover:bg-white/20"
+              }`}
                             onClick={() => {
                               if (!canSelect) return
                               setOpts((o) => ({
@@ -250,18 +278,18 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               </div>
 
               <div className="flex items-center gap-3 pt-2">
-                <Button onClick={dec} className="btn-rounded bg-white/10 text-white hover:bg-white/20 p-2">
+                <Button onClick={dec} className="btn-rounded bg-white/10 hover:bg-white/20 p-2">
                   <Minus className="h-4 w-4" />
                 </Button>
                 <span className="w-10 text-center font-semibold">{qty}</span>
-                <Button onClick={inc} className="btn-rounded bg-white/10 text-white hover:bg-white/20 p-2">
+                <Button onClick={inc} className="btn-rounded bg-white/10  hover:bg-white/20 p-2">
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
 
               <div className="text-white/90">
                 Total:{" "}
-                <strong>
+                <strong className="text-[#FFD82C]">
                   {new Intl.NumberFormat("id-ID", {
                     style: "currency",
                     currency: "IDR",
@@ -273,14 +301,14 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               <div className="flex flex-col md:flex-row items-center gap-3">
                 <Button
                   onClick={addToCart}
-                  className="btn-brand flex items-center gap-2 w-full md:w-auto justify-center"
+                  className="w-full md:w-auto flex items-center gap-2 justify-center rounded-xl bg-[#FF320A] hover:bg-[#FF4C1C] text-white font-bold border-2 border-[#FFC041] shadow-md hover:scale-[1.03] transition-transform"
                 >
                   <ShoppingCart size={18} /> Tambah ke Keranjang
                 </Button>
                 <Link
                   href={waHref}
                   target="_blank"
-                  className="btn-grad inline-flex items-center gap-2 w-full md:w-auto justify-center"
+                  className="w-full md:w-auto inline-flex items-center gap-2 justify-center rounded-xl bg-[#FFC041] text-black font-bold px-4 py-2 shadow-md hover:bg-[#FFD25C] hover:scale-[1.03] transition-transform"
                 >
                   <MessageCircle size={18} /> Pesan via WhatsApp
                 </Link>
