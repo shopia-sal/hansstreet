@@ -39,7 +39,7 @@ export function Navbar() {
 <h1
   style={{
     fontFamily: "'Inria Serif', serif",
-    fontWeight: 700,
+    fontWeight: 450,
     fontSize: "28px",
     background: "linear-gradient(to right, #FD9002, #FDFD40)",
     WebkitBackgroundClip: "text",
